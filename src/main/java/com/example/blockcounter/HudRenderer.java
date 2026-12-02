@@ -45,6 +45,6 @@ public class HudRenderer {
             name = mc.textRenderer.trimToWidth(name, W - 40) + "…";
         }
         ctx.drawText(mc.textRenderer, name, x + 28, y + 6, 0xFFFFFFFF, true);
-        ctx.drawText(mc.textRenderer, "Placed: " + Config.I.countOf(id), x + 28, y + 19, 0xFF55FF55, true);
+        ctx.drawText(mc.textRenderer, "Placed: " + Tracker.total(id), x + 28, y + 19, 0xFF55FF55, true);
     }
 }
