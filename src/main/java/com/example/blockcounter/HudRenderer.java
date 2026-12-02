@@ -32,11 +32,11 @@ public class HudRenderer {
         String id = Registries.BLOCK.getId(block).toString();
 
         ctx.fill(x, y, x + W, y + H, 0xAA000000);
-        if (editing) {
-            ctx.drawBorder(x, y, W, H, 0xFFFFFFFF);
-        } else {
-            ctx.drawBorder(x, y, W, H, 0x66FFFFFF);
-        }
+        int border = editing ? 0xFFFFFFFF : 0x66FFFFFF;
+        ctx.fill(x, y, x + W, y + 1, border);
+        ctx.fill(x, y + H - 1, x + W, y + H, border);
+        ctx.fill(x, y + 1, x + 1, y + H - 1, border);
+        ctx.fill(x + W - 1, y + 1, x + W, y + H - 1, border);
 
         ctx.drawItem(new ItemStack(block.asItem()), x + 6, y + 9);
 
