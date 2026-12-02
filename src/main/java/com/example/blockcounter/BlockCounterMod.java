@@ -35,6 +35,7 @@ public class BlockCounterMod implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            Tracker.tick(mc);
             while (openKey.wasPressed()) {
                 if (mc.currentScreen == null) mc.setScreen(new BlockCounterScreen());
             }
