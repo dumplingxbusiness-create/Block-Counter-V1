@@ -47,7 +47,7 @@ public class ClientInteractionMixin {
         if (world == null || blockcounter$item == null || !cir.getReturnValue().isAccepted()) return;
         BlockState after = world.getBlockState(blockcounter$pos);
         if (after.isOf(blockcounter$item.getBlock()) && after != blockcounter$before) {
-            Config.I.increment(Registries.BLOCK.getId(blockcounter$item.getBlock()).toString());
+            com.example.blockcounter.Tracker.onPlaced(Registries.BLOCK.getId(blockcounter$item.getBlock()).toString());
         }
         blockcounter$item = null;
     }
