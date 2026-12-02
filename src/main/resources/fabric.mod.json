@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "blockcounter",
+  "version": "${version}",
+  "name": "Block Counter",
+  "description": "A movable HUD that counts how many of a chosen block you have placed (obsidian by default).",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.blockcounter.BlockCounterMod"]
+  },
+  "mixins": ["blockcounter.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
